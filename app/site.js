@@ -23,11 +23,11 @@ export const site = {
   availability: 'Open to internships & junior roles',
   resume: '',
 
-  // Counted from the featured repos (Oct 2026).
+  // Counted from the featured repos (Dec 2026).
   stats: [
-    { value: 670, suffix: '+', label: 'Commits on featured projects' },
+    { value: 750, suffix: '+', label: 'Commits on featured projects' },
     { value: 480, suffix: '', label: 'API endpoints across projects' },
-    { value: 4, suffix: '', label: 'Full-stack projects built' },
+    { value: 6, suffix: '', label: 'Full-stack projects built' },
   ],
 
   mission:
@@ -41,7 +41,7 @@ export const site = {
 
   story: [
     { title: 'The Student', text: 'BS Information Technology. Weekly system-administration labs taught me how real systems run and how they break.' },
-    { title: 'The Builder', text: 'Late nights turning ideas into shipped software: an emergency-response platform, a scholarship system, an artisan marketplace.' },
+    { title: 'The Builder', text: 'Late nights turning ideas into shipped software: an emergency-response platform, a resort management system, a scholarship system, an artisan marketplace.' },
     { title: 'The Breaker', text: 'Now training as a penetration tester. Every system I build, I want to know exactly how it could fall.' },
   ],
 
@@ -50,10 +50,10 @@ export const site = {
     { name: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'Dart', 'SQL'] },
     { name: 'Frontend', items: ['React', 'Next.js', 'Tailwind CSS', 'shadcn/ui', 'Three.js', 'GSAP', 'Redux Toolkit', 'MUI', 'Vite'] },
     { name: 'Mobile', items: ['Flutter', 'Firebase Cloud Messaging', 'Google ML Kit', 'Google Maps'] },
-    { name: 'Backend', items: ['FastAPI', 'Flask', 'REST APIs', 'WebSockets', 'Socket.IO', 'Better Auth'] },
+    { name: 'Backend', items: ['FastAPI', 'Flask', 'REST APIs', 'WebSockets', 'Socket.IO', 'Better Auth', 'Zod'] },
     { name: 'Databases', items: ['PostgreSQL', 'Supabase', 'Redis', 'Prisma', 'SQLAlchemy'] },
-    { name: 'AI', items: ['Gemini API', 'OpenAI API', 'Ollama'] },
-    { name: 'Tools & DevOps', items: ['Git', 'Docker', 'pytest', 'Render', 'Vercel', 'Linux', 'System Administration'] },
+    { name: 'AI', items: ['Gemini API', 'Claude API', 'OpenAI API', 'Ollama'] },
+    { name: 'Tools & DevOps', items: ['Git', 'Docker', 'pytest', 'Playwright', 'Render', 'Vercel', 'Linux', 'System Administration'] },
     { name: 'Security', items: ['Networking', 'Nmap', 'Burp Suite', 'OWASP Top 10', 'Wireshark', 'TryHackMe / HTB'] },
   ],
 
@@ -101,6 +101,97 @@ export const site = {
         'Hashed, expiring email OTPs capped at 5 attempts',
       ],
       links: { live: 'https://www.tugon.live', code: '' },
+    },
+    {
+      title: 'RW Resort',
+      kind: 'Web App · Resort management system',
+      year: '2026',
+      role: 'Full-stack developer · solo build · private repo',
+      summary:
+        'Runs a pool and day-tour resort end to end: a public page where guests check sessions and price their visit, and a staff console for the front desk, cashier, store, inventory, housekeeping, attendance and payroll. Each person sees only the modules they are given.',
+      slides: [
+        { src: '/projects/rw/home.webp', label: 'Public page' },
+        { src: '/projects/rw/price-panel.webp', label: 'Price your visit' },
+        { src: '/projects/rw/prices.webp', label: 'Live sessions and rates' },
+        { src: '/projects/rw/mobile.webp', label: 'Public page on phones' },
+      ],
+      metrics: [
+        { value: '19', label: 'Staff modules' },
+        { value: '28', label: 'Database tables' },
+        { value: '62', label: 'Database functions' },
+        { value: '6', label: 'Staff roles' },
+      ],
+      stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'PostgreSQL (Supabase)', 'Supabase Auth & Realtime', 'Cloudinary', 'Nodemailer (Gmail SMTP)', 'Barcode Detector / ZXing', 'Vercel Cron'],
+      features: [
+        'Public page with live swimming sessions, cottages and rooms by phase, and a price calculator',
+        'Front desk board: walk-ins, reservations, check-in and check-out, unit moves and extensions',
+        'Cashier and store shifts with partial payments, refunds, voids and an end-of-shift summary',
+        'Scan-to-sell store and inventory with a USB scanner or any phone camera',
+        'Attendance-based semi-monthly payroll with SSS, PhilHealth, Pag-IBIG, loans and emailed payslips',
+        'Site editor, analytics, monitoring, receipt-QR guest ratings and a nightly email report',
+      ],
+      techniques: [
+        'One rate engine prices entrances, time blocks, extra hours and add-ons onto one receipt',
+        'Static public page, rebuilt on demand when staff change what guests see',
+        'All-or-nothing save function that merges edits from two devices, with Realtime sync',
+        'Pricing, payroll and email rendering covered by a self-check script',
+        'Database snapshots before bulk deletes, with backup and restore scripts',
+        'Runs as a browser-only demo when no backend is configured',
+      ],
+      security: [
+        'Row Level Security: guests can read only the public page’s data',
+        'Per-person module permissions; the database stamps who did what from the sign-in',
+        'Append-only audit log written by the database itself',
+        'Rate limits counted in the database for saves, logins, uploads and emails',
+        'Rate-limited sign-in codes that give the same answer for every address',
+        'Signed-in devices listed per person, with log out everywhere',
+      ],
+      links: { live: 'https://rnw-zeta.vercel.app', code: '' },
+    },
+    {
+      title: 'Kuryentipid',
+      kind: 'Web App · Hackathon · SDG 7 energy saving',
+      year: '2026',
+      role: 'Lead developer · team of 3 · top contributor, 29 of 43 commits',
+      summary:
+        'A fair energy-saving challenge for Philippine barangays. AI reads a photo of the Meralco bill and appliance stickers to show what each appliance really costs, Room check spots what was left on, and households compete on % saved against their own last year for sari-sari store vouchers.',
+      slides: [
+        { src: '/projects/kuryentipid/landing.webp', label: 'Home page' },
+        { src: '/projects/kuryentipid/mobile-home.webp', label: 'Resident · costs, receipt and ranking' },
+        { src: '/projects/kuryentipid/mobile-vouchers.webp', label: 'Voucher, store redemption and dark mode' },
+      ],
+      metrics: [
+        { value: '29 / 43', label: 'My commits' },
+        { value: '41.9k', label: 'Lines I added' },
+        { value: '3', label: 'User roles' },
+        { value: '15', label: 'Database migrations' },
+      ],
+      stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Supabase (Postgres, Auth, Storage)', 'Gemini API', 'Claude API', 'Zod 4', 'Google Sign-In', 'Playwright', 'Vercel'],
+      features: [
+        'Photo of the Meralco bill: AI reads kWh, amount due and the 12-month usage chart, all editable',
+        'Appliance stickers give watts; an itemized receipt in pesos adds up to the real bill',
+        'Room check: the phone camera spots what was left on, prices it per hour and reads it aloud in Taglish',
+        'Fair barangay ranking by % saved against your own same month last year',
+        'Single-use QR vouchers redeemed at partner sari-sari stores, with store payouts tracked',
+        'Admin review of flagged bills, store approvals and a monthly voucher budget',
+      ],
+      techniques: [
+        'AI fallback chain: six Gemini models, then Claude, then admin-added providers, then manual entry',
+        'One Zod schema validates AI output, browser forms and server input',
+        'Receipt scaled to the billed kWh, with an honest Unaccounted line',
+        'Pure, unit-tested scoring: baseline, 30% cap, low-usage floor and plausibility checks',
+        'Server Components and Server Actions; plain-SQL migrations',
+        'End-to-end tests with Playwright driving Microsoft Edge',
+      ],
+      security: [
+        'Row Level Security plus server-side role checks on every page and action',
+        'Vouchers redeemed by one atomic UPDATE, so a code can’t be used twice',
+        'Google sign-in verified on the server; admin sign-up needs a constant-time-compared code',
+        'Stored AI keys encrypted with AES-256-GCM, only the last 4 characters shown',
+        'Bill photos in a private bucket behind short-lived signed URLs; Room check photos never stored',
+        'AI calls capped at 20 per user per hour; consent recorded under the Data Privacy Act (RA 10173)',
+      ],
+      links: { live: 'https://kabuteam.vercel.app', code: 'https://github.com/sandoval02/kabuteam' },
     },
     {
       title: 'Applischo',

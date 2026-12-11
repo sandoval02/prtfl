@@ -46,7 +46,7 @@ const BRAND = {
   'three.js': si.siThreedotjs, gsap: si.siGsap, vite: si.siVite, 'shadcn/ui': si.siShadcnui,
   'better auth': si.siBetterauth, ollama: si.siOllama, 'google ml kit': si.siGoogle, 'google maps': si.siGooglemaps,
   pytest: si.siPytest, docker: si.siDocker, 'openai api': '10A37F', 'draw.io': si.siDiagramsdotnet, burp: si.siBurpsuite, owasp: si.siOwasp,
-  wireshark: si.siWireshark, tryhackme: si.siTryhackme,
+  wireshark: si.siWireshark, tryhackme: si.siTryhackme, zod: si.siZod, claude: si.siClaude, nodemailer: '22B573',
   windows: '0078D4', microsoft: '0078D4', openssh: '6B7280', nmap: '4682B4',
 };
 // Near-black or near-white brands (Next.js, Better Auth…) use the text colour so they stay visible in both themes.
